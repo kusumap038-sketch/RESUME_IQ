@@ -301,6 +301,7 @@ const AnimatedGauge: React.FC<{ value: number }> = ({ value }) => {
 
 // Main App
 const App: React.FC = () => {
+  console.log("[v0] App component mounting");
   // Auth
   const { user, isAuthenticated, addToHistory } = useAuth();
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -2220,8 +2221,9 @@ Requirements:
   }
 
   // Results Page
-  return (
-    <div className={`min-h-screen ${darkMode ? 'dark bg-gray-950' : 'bg-gray-50'}`}>
+    console.log("[v0] Rendering App JSX, darkMode:", darkMode);
+    return (
+      <div className={`min-h-screen ${darkMode ? 'dark bg-gray-950' : 'bg-gray-50'}`}>
       {renderApiKeyModal()}
       <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} darkMode={darkMode} />
       <HistoryPanel isOpen={showHistoryPanel} onClose={() => setShowHistoryPanel(false)} darkMode={darkMode} />

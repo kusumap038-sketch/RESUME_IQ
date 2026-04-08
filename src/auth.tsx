@@ -103,6 +103,7 @@ export const useAuth = (): AuthContextType => {
 
 // ===== AUTH PROVIDER =====
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  console.log("[v0] AuthProvider mounting");
   const [user, setUser] = useState<User | null>(null);
 
   // Restore session on mount
@@ -247,6 +248,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     clearHistory,
   };
 
+  console.log("[v0] AuthProvider rendering with value");
   return (
     <AuthContext.Provider value={value}>
       {children}
